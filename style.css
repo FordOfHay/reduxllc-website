@@ -2238,3 +2238,29 @@ nav.main-nav a.nav-estimate:hover{background:#a6d265;opacity:1;}
   .contact-form h2{font-size:26px;}
   .lb-stage figcaption{font-size:12px;line-height:1.4;}
 }
+
+/* --- Dec 8 audit implementation --- */
+.header-call{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--green-dark);white-space:nowrap;font-size:15px;}
+.header-call:hover{color:var(--green);}
+.header-call-icon{color:var(--gold);font-size:16px;}
+.hero .header-call{color:#fff;}
+@media(max-width:600px){.header-call-num{display:none;}.header-call-icon{font-size:20px;}}
+.trust-bar{background:var(--green-dark);border-bottom:none;}
+.trust-row{color:#fff;}
+.trust-item .accent{color:var(--gold);}
+.trust-item a{color:#fff;}
+.trust-sep{background:rgba(255,255,255,.28);}
+.hero-quote{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.97);border-radius:14px;padding:14px 16px;max-width:640px;box-shadow:0 12px 32px rgba(0,0,0,.25);}
+.hero-quote-label{font-weight:600;color:var(--green-dark);font-size:15px;}
+.hero-quote select{flex:1;min-width:180px;padding:12px 14px;border:1px solid #d8d0bf;border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink);}
+.hero-quote .btn{white-space:nowrap;}
+@media(max-width:600px){.hero-quote{flex-direction:column;align-items:stretch;}.hero-quote select{width:100%;}}
+.next-steps{margin-top:26px;background:var(--cream);border:1px solid #e4ded2;border-radius:12px;padding:20px 22px;}
+.next-steps h3{font-size:19px;margin-bottom:12px;color:var(--green-dark);}
+.next-steps ol{margin:0;padding-left:20px;}
+.next-steps li{margin-bottom:8px;font-size:15px;line-height:1.55;}
+.post-cta{margin:36px 0 8px;background:var(--green-dark);color:#fff;border-radius:14px;padding:28px;text-align:center;}
+.post-cta h3{color:#fff;margin-bottom:8px;}
+.post-cta p{color:rgba(255,255,255,.85);margin-bottom:18px;}
+.post-cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.post-cta .btn-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);}

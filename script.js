@@ -494,3 +494,15 @@ var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
     });
   });
 })();
+
+/* Hero project picker -> contact form with the project pre-picked */
+(function () {
+  var form = document.getElementById('heroQuote');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = form.querySelector('select').value;
+    try { sessionStorage.setItem('reduxProjectType', v); } catch (err) { }
+    window.location.href = 'contact.html?project=' + encodeURIComponent(v) + '#project-request';
+  });
+})();
