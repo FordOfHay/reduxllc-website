@@ -1386,16 +1386,10 @@ aside.rail{padding:70px 0 30px;}
    Neutral canvas, system type (SF Pro on Apple devices),
    tight tracking, pill buttons, borderless cards.
    ============================================================ */
-:root{
-  --cream:#ffffff;
-  --cream-dark:#f5f5f7;
-  --ink:#1d1d1f;
-  --muted:#6e6e73;
-}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
   background:#fff;
-  color:#1d1d1f;
+  color:#1c1c1c;
   line-height:1.47;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -1424,7 +1418,7 @@ h1,h2,h3,h4,h5,
   font-weight:400;
   letter-spacing:-.005em;
 }
-.section{padding:110px 0;}
+.section{padding:84px 0;}
 .section-title{
   display:block;
   gap:0;
@@ -1445,8 +1439,8 @@ h1,h2,h3,h4,h5,
 }
 .btn-primary{background:var(--green);color:#fff;}
 .btn-primary:hover{filter:brightness(1.12);}
-.btn-light{background:#fff;color:#1d1d1f;}
-.btn-light:hover{background:#f5f5f7;}
+.btn-light{background:#fff;color:#1c1c1c;}
+.btn-light:hover{background:#efe9df;}
 .site-header{
   backdrop-filter:saturate(180%) blur(20px);
   -webkit-backdrop-filter:saturate(180%) blur(20px);
@@ -1454,7 +1448,7 @@ h1,h2,h3,h4,h5,
 nav.main-nav a{font-size:13px;letter-spacing:-.01em;opacity:.88;}
 nav.main-nav a:hover{opacity:1;}
 .logo .main,.logo .sub{font-weight:600;letter-spacing:-.02em;}
-.trust-row{background:#f5f5f7;border:0;font-size:13px;padding:16px 0;}
+.trust-row{background:#efe9df;border:0;font-size:13px;padding:16px 0;}
 .trust-item{letter-spacing:-.01em;}
 .project-card,.post-card{
   border:0;
@@ -1463,20 +1457,20 @@ nav.main-nav a:hover{opacity:1;}
   transition:transform .4s cubic-bezier(.2,.7,.3,1);
 }
 .project-card:hover,.post-card:hover{transform:translateY(-4px);}
-.service-item{background:#f5f5f7;border:0;border-radius:18px;padding:32px;}
+.service-item{background:#efe9df;border:0;border-radius:18px;padding:32px;}
 .services-grid{gap:22px;}
 .contact-info h2{font-size:40px;font-weight:600;letter-spacing:-.02em;margin-bottom:32px;}
-.contact-info .info-row{border-top:1px solid #d2d2d7;padding:20px 0;font-size:17px;}
+.contact-info .info-row{border-top:1px solid #e4ded2;padding:20px 0;font-size:17px;}
 .contact-info .info-label{
   font-size:12px;
   letter-spacing:.02em;
   text-transform:uppercase;
   font-weight:500;
-  color:#6e6e73;
+  color:#6b6b63;
   min-width:118px;
 }
 .contact-form{
-  background:#f5f5f7;
+  background:#efe9df;
   border:0;
   border-radius:18px;
   box-shadow:none;
@@ -1487,16 +1481,16 @@ nav.main-nav a:hover{opacity:1;}
   background:#fff;
   border-left:0;
   border-radius:12px;
-  color:#6e6e73;
+  color:#6b6b63;
   font-size:15px;
   padding:16px 18px;
 }
 .form-fallback a{color:var(--green);font-weight:500;text-decoration:none;}
-.hours-box{background:#f5f5f7;border:0;border-radius:18px;padding:26px 28px;}
-.hours-box h4{font-size:12px;letter-spacing:.02em;color:#6e6e73;font-weight:500;}
+.hours-box{background:#efe9df;border:0;border-radius:18px;padding:26px 28px;}
+.hours-box h4{font-size:12px;letter-spacing:.02em;color:#6b6b63;font-weight:500;}
 .hours-row{font-size:16px;}
 .social-row a{border-radius:14px;}
-footer{background:#f5f5f7;color:#6e6e73;}
+footer{background:#efe9df;color:#6b6b63;}
 
 
 /* ============================================================
@@ -1528,8 +1522,8 @@ footer{background:#f5f5f7;color:#6e6e73;}
 .pullquote,.rail-box h4{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
 }
-.testimonials-section{background:#f5f5f7;}
-.testimonials-section .section-intro{color:#6e6e73;}
+.testimonials-section{background:#efe9df;}
+.testimonials-section .section-intro{color:#6b6b63;}
 
 /* ============================================================
    V5 — CONVERSION, LOCAL SEO & CONSENT COMPONENTS
@@ -1866,7 +1860,7 @@ header.site-header .container{
 .review-note{
   text-align:center;
   font-size:13px;
-  color:#6e6e73;
+  color:#6b6b63;
   margin:14px 0 0;
 }
 .review-rating-badge{
@@ -1896,7 +1890,7 @@ header.site-header .container{
 .rrb-stars{color:#d9aa42;letter-spacing:2px;font-size:14px;line-height:1;}
 .rrb-label{
   font-size:13px;
-  color:#6e6e73;
+  color:#6b6b63;
   border-left:1px solid rgba(29,58,47,.14);
   padding-left:12px;
   line-height:1.2;
@@ -2264,3 +2258,5 @@ nav.main-nav a.nav-estimate:hover{background:#a6d265;opacity:1;}
 .post-cta p{color:rgba(255,255,255,.85);margin-bottom:18px;}
 .post-cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 .post-cta .btn-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);}
+
+.trust-row{background:transparent;}

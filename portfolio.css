@@ -66,3 +66,7 @@ body { background:var(--pf-paper); }
   .pf-intro{padding-top:38px;}
   .pf-more{align-items:flex-start;flex-direction:column;}
 }
+
+/* Dec 8: project spec lines under gallery names */
+.pf-cap { flex-wrap:wrap; }
+.pf-cap .pf-spec { flex-basis:100%; color:#6b6b63; font-size:13px; letter-spacing:.01em; margin-top:3px; }
