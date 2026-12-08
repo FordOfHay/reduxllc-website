@@ -3,10 +3,13 @@
    --------------------------------------------------------------------------
    GOOGLE ANALYTICS
    The GA4 Measurement ID below belongs to the "Redux LLC" Analytics account
-   (property: Redux LLC - reduxllc.com). Analytics only loads after a visitor
-   presses Accept on the cookie banner — nothing is sent to Google before that.
-   Clearing the ID switches Google Analytics off; the banner and the on-site
-   click tracking keep working either way.
+   (property: Redux LLC - reduxllc.com). CONSENT MODEL (changed 2026-12-07):
+   US-style opt-out. Analytics loads by default, so visits and lead events
+   are actually measured; the banner is a notice with a Decline button, and
+   a visitor who declines — now or on an earlier visit — is switched off
+   immediately and their tracking cookies are removed. Clearing the ID
+   switches Google Analytics off entirely; the banner and the on-site click
+   tracking keep working either way.
    ========================================================================== */
 var REDUX_GA4_ID = 'G-1H6B8JPKKB';   // Redux LLC — reduxllc.com (GA4)
 var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
@@ -38,7 +41,10 @@ var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
 
   /* ------------------------------------------------------------------
      GOOGLE CONSENT MODE + GA4
-     Everything starts denied. Nothing is stored until the visitor accepts.
+     Opt-out model: analytics starts granted, advertising stays denied.
+     The gtag library itself is only fetched by loadAnalytics(), which
+     initConsent() never calls for a visitor with a stored Decline — so a
+     returning decliner sends nothing, even with the granted default.
      ------------------------------------------------------------------ */
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -48,7 +54,7 @@ var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
-    analytics_storage: 'denied',
+    analytics_storage: 'granted',
     functionality_storage: 'granted',
     security_storage: 'granted',
     wait_for_update: 500
@@ -87,13 +93,20 @@ var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
     });
     deleteCookie(VISITOR_COOKIE);
     deleteCookie(JOURNEY_COOKIE);
+    // Also expire the cookies Google Analytics sets, in both the host-only
+    // and the .reduxllc.com domain form. (_ga_1H6B8JPKKB is the cookie for
+    // the GA4 property ID above.)
+    ['_ga', '_ga_1H6B8JPKKB', '_gid', '_gat'].forEach(function (name) {
+      deleteCookie(name);
+      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.reduxllc.com';
+    });
   }
 
   /* ------------------------------------------------------------------
      FIRST-PARTY VISITOR COOKIE
      Records where a visitor first landed, what sent them, and which pages
-     and buttons they touched on the way to the contact form. Only written
-     after the visitor accepts.
+     and buttons they touched on the way to the contact form. Written by
+     default under the opt-out model; removed if the visitor declines.
      ------------------------------------------------------------------ */
   var trackingOn = false;
 
@@ -141,9 +154,10 @@ var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
     wrap.setAttribute('aria-label', 'Cookie preferences');
     wrap.innerHTML =
       '<h4>We use cookies</h4>' +
-      '<p>Redux LLC uses cookies to see which pages and projects visitors look at, ' +
-      'so we can make the site more useful and improve our service. You can accept ' +
-      'or decline — declining will not affect your ability to request a consultation. ' +
+      '<p>Redux LLC uses cookies and Google Analytics to see which pages and projects ' +
+      'visitors look at, so we can make the site more useful and improve our service. ' +
+      'They run by default — press Decline to switch them off. Declining will not ' +
+      'affect your ability to request a consultation. ' +
       '<a href="privacy.html">Read our privacy notice</a>.</p>' +
       '<div class="cookie-actions">' +
       '<button class="btn btn-primary" data-cookie="accept" type="button">Accept cookies</button>' +
@@ -164,8 +178,12 @@ var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
 
   function initConsent() {
     var stored = getCookie(CONSENT_COOKIE);
-    if (stored === 'granted') { grantConsent(); return; }
     if (stored === 'denied') { denyConsent(); return; }
+    if (stored === 'granted') { grantConsent(); return; }
+    // No stored choice: opt-out model — analytics runs by default, and the
+    // banner is a notice that offers Decline.
+    loadAnalytics();
+    startVisitorTracking();
     buildCookieBanner();
   }
 
@@ -428,8 +446,8 @@ var REDUX_ADS_ID = '';           // optional Google Ads ID, e.g. 'AW-123456789'
 /* ====================================================================
    CLICK-TO-PLAY YOUTUBE
    The page ships only a thumbnail. The player is built on click, so no
-   YouTube script or cookie is loaded for visitors who never press play
-   — which is what the consent banner promises. Uses youtube-nocookie.
+   YouTube script or cookie is loaded for visitors who never press play.
+   Uses youtube-nocookie.
    ==================================================================== */
 (function () {
   function ready(fn) {

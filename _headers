@@ -44,3 +44,9 @@
 
 /*.ico
   Cache-Control: public, max-age=86400
+
+# The homepage hero video is the largest single file on the site; let
+# returning visitors reuse their stored copy for a day, same as photos.
+# (Added 2026-12-07 — the video previously had no cache rule at all.)
+/*.mp4
+  Cache-Control: public, max-age=86400
